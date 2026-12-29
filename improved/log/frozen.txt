@@ -1,0 +1,81 @@
+FROZEN NOTE, study 1880, "The human capital behind AI: Jobs and skills demand from online job postings"
+(L. Samek, M. Squicciarini and E. Cammeraat, OECD Science, Technology and Industry Policy Paper No. 120, September 2021,
+https://doi.org/10.1787/2e278150-en; PDF sha256 79507c87b70b99f9d8686b7eeb264e6778defd35bf5ab81ba4c1d33553d857e3).
+Clock (date, as printed): Mon Dec 28 18:48:18 PST 2026. Written before any code of this build was run on any file.
+
+WHAT THIS BUILD IS
+Route 3 of the round note of 28 December: code alone, written from the paper and the sources it names. The job postings are
+sold by Burning Glass Technologies (now Lightcast), so the code runs only on made-up files here. Made-up data never give a number
+of the paper and nothing below is compared with the paper's numbers. Level sought: 4, mark "our code, never run on the authors' data".
+Search for materials published since the score (28 Dec 2026): gh search repos "human capital behind AI": nothing;
+gh search repos "Samek Squicciarini skill bundles": nothing; tools/datacite_search.py on row 1880: 0 candidates (log/datacite.tsv).
+The intake of 12 Dec covered GitHub, Zenodo, OSF, Dataverse and a web search: nothing. No package of the authors.
+
+THE GATE
+Which postings count: the paper says "AI skills are identified as in Squicciarini and Nachtigall (2021), using a list of AI-related
+keywords of Baruffaldi et al. (2020)" (Executive summary, page 6) and takes its AI-related jobs from the same source (Figure 3.1,
+page 22: "Based on Squicciarini and Nachtigall (2021) and updated by authors to include 2019"). The companion named is
+Squicciarini and Nachtigall (2021), OECD STI Working Paper 2021/03 (census row 1248), not the paper of row 1892. It states the rule
+(pages 16-17 and 27: a posting is AI-related with at least two AI keywords of two different groups, only one of which may be
+software) and sends the reader to Baruffaldi et al. (2020) for the keywords. Baruffaldi et al. (2020), OECD STI WP 2020/05,
+prints them in Annex Table C.1 (pages 66-67), one group per cell (the same annex the improvements of rows 1248 and 3485 read).
+Not printed anywhere: the UK BEIS list of AI software and repositories that the companion adds. Gate: passed, as for 1248; the
+software list is an input of a stated step, supplied by the user as a file.
+Seen before this note (a check of the gate, not a result): Table C.1 read by the reader of the build of row 1248 gives 214
+keywords in 168 cells; of the 14 skill names of Table 5.1, 12 match a Table C.1 keyword after cleaning; "Python" and
+"Tensorflow" do not. So the first row of Table 5.1 (Python) needs the unprinted software list; the second (ML, 302,190) does not.
+
+MAIN NUMBER AND ITS PLACE (target for whoever runs the code on the vendor's data; not used here)
+Table 5.1, page 26: top 10 AI-related skills in AI-related postings, United States, 2017-19: Python 321,958; ML 302,190;
+AI 129,376; data mining 81,385; natural language processing 64,241; MapReduce 62,617; deep learning 61,119; robot 50,880;
+Tensorflow 42,749; cluster analysis 42,292. Same table for the US 2013-15 and the UK in both periods.
+Match rule (for such a run): within 4 percent in levels and the same direction; AND, when the number has one or two digits or the
+band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. For the
+ranking: same names, same order.
+
+INPUTS
+1. baruffaldi2020.pdf: Baruffaldi et al. (2020), public and free, https://doi.org/10.1787/5f65ff7e-en. The OECD site refuses
+   scripts: the copy saved through a browser on 2026-12-23 for the improvement of row 1248 is used (sha256
+   1d4d995d379eaeb62a2fbe97027c096474451cd7bbb2895c241e6c904d35ab26). The code reads Table C.1 from it, never a typed list.
+2. extra_keywords.tsv, supplied by the user: keyword, group, software (0/1): the BEIS list of AI software and repositories
+   and the six keywords of footnote 18 of the companion. Optional; without it the run says so.
+3. abbreviations.tsv, optional, user: the manual part of Table A.3 of the companion.
+4. postings/ and skills/ of one country, tab-separated, as the vendor delivers them (job id and posting date; job id and skill
+   name). Column names in code/settings.json (vendor names BGTJobId, JobDate, Skill by default, as in the builds of rows 349 and 1248).
+
+STEPS
+a. to e. as the build of row 1248 (its frozen note, steps a to e): the cleaning of skill names, spelling and plural rules, phrase
+   match, the two-group rule that flags an AI-related posting. That code is reused unchanged in substance (origin stated in each
+   file); the years run 2012 to 2019 here (page 22: "data for the period 2012-19").
+f. An AI-related skill is a skill of the posting whose cleaned name holds one keyword or more (Table C.1 or the user's file).
+g. Table 5.1: for each period, over the AI-related postings whose posting year lies in that period, the number of postings that
+   mention each AI-related skill, a skill counted once per posting ("individually considered skills ... mentioned in AI-related
+   job postings", pages 24 and 26). Skills are told apart by their cleaned name; the label shown is the most frequent raw name.
+   Ranked by count, ties by cleaned name; top 10 printed. No weights (page 23).
+
+CHOICES THE PAPER LEAVES OPEN (switch = default; why). Switches 1 to 12 of the build of row 1248 keep their defaults.
+ A early_period = [2013, 2015]: Table 5.1 header "2013 - 2015", page 21 "compares the periods 2013-15 and 2017-19", endnote 3
+   "we focus on the period 2013-19". Alternative [2012, 2015] (page 24: "namely 2012-15 and 2017-19").
+ B late_period = [2017, 2019] (Table 5.1, page 24). 2016 and 2020 are never counted.
+ C count_unit = "skill": one row per cleaned skill name (Table 5.1 shows the vendor's skill names: "ML", "Robot", "Tensorflow").
+   Alternative "group": one row per keyword group of Table C.1.
+ D skill_counted = "keyword_match": every skill of the posting that holds a keyword, software included. Python and Tensorflow
+   are in the table, so software skills are counted.
+ E top_n = 10.
+ F years = [2012, 2019] for the flag step (page 22).
+
+TESTS THAT MUST FAIL (planted errors, each in a copy of the code)
+ P1 wrong filter: skills counted over all postings, not only AI-related ones.
+ P2 wrong aggregation: skill rows counted instead of postings (a skill repeated in one posting counted twice).
+ P3 wrong period: 2016 counted in the late period.
+ P4 rule weakened to one keyword.
+ P5 software cap removed.
+Tests that must pass: on made-up files in the vendor's layout, the counts by period and skill equal the truth that the generator
+writes from what it planted (not from the code's matcher), under the default and under switch A; the order of the top 10 equals
+the planted order; a missing input stops the run with a message; a clean copy gives the same output.
+
+WHAT I HAD SEEN OF THE RESULT
+Table 5.1 of the paper (printed counts), the triage page, the frozen note and code of the build of row 1248, Table C.1 as read by
+that code (counts above). No result of this code exists yet.
+Mon Dec 28 18:48:25 PST 2026: added after the note, corrections of places only, no rule changed: the sentence 'compares the periods 2013-15 and 2017-19' is on page 16, not page 21; 'for the period 2012-19' is in the executive summary (page 6), not page 22 (page 22 gives US totals from 2010 to 2019).
+Mon Dec 28 19:04:58 PST 2026: added at the second check (a new agent), no line above changed. Choice C is changed: the rows of Table 5.1 are the singular forms of Table C.1 keywords, each first in its cell ('Robot', 'Neural network', 'Decision tree'; 'ML' and 'AI' are the paper's abbreviations, page 16), and the paper calls them keywords (page 27: 'the keywords data mining and MapReduce'; page 30: 'portrayed by the keywords Markovian and random fields'); they are not the vendor's names. count_unit = 'keyword' (one row per keyword the cleaned skill names hold) is now the default; 'skill' and 'group' are switches. Two choices were not listed and are now in out/choices.tsv: postings without a valid date and skill rows of postings not in the posting files are left out and counted. The made-up files now give machine learning a second vendor name, so that 'keyword' and 'skill' give different tables; a sixth planted error (P6, rows by vendor name) is in the tests.

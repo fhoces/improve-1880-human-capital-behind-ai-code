@@ -1,0 +1,70 @@
+{
+  "_about": "Every open choice of the build, with its place in the paper (Samek, Squicciarini and Cammeraat 2021, OECD STI Policy Paper 120) or in its companion (Squicciarini and Nachtigall 2021, OECD STI WP 2021/03), whose flag of AI-related postings the paper uses. Edit here, never in the code. Pages are those printed on the pages. Switches of the flag step come from the public improvement of census row 1248 unchanged, except years.",
+  "keywords_pdf": "baruffaldi2020.pdf",
+  "_keywords_pdf": "Baruffaldi et al. (2020), OECD STI WP 2020/05, https://doi.org/10.1787/5f65ff7e-en. Footnote 17 of the paper: 'See Baruffaldi et al. (2020) for details about the keywords'.",
+  "c1_pages": [
+    66,
+    67
+  ],
+  "c1_title": "Annex Table C.1. List of AI-related keywords",
+  "extra_keywords": "extra_keywords.tsv",
+  "_extra_keywords": "Supplied by the user, columns keyword, group, software (0/1): the UK BEIS list of AI software and repositories (page 26, not printed) and the six keywords of footnote 18 (no group printed). Optional.",
+  "abbreviations": "abbreviations.tsv",
+  "_abbreviations": "Optional, supplied by the user, columns abbreviation, full: the manual part of Table A.3 (page 59; Annex page 61, 'manually replace ... n>500').",
+  "postings_dir": "postings",
+  "skills_dir": "skills",
+  "file_sep": "\t",
+  "posting_cols": {
+    "job_id": "BGTJobId",
+    "date": "JobDate"
+  },
+  "skill_cols": {
+    "job_id": "BGTJobId",
+    "skill": "Skill"
+  },
+  "_cols": "The paper names no columns. These are the vendor's usual names, as in the public builds of rows 349 and 1248; set those of your delivery.",
+  "chunk_rows": 2000000,
+  "groups_from": "c1_cells",
+  "_groups_from": "One group per cell of Table C.1: the note under that table says 'only keywords belonging to different groups are considered', and page 27 of the paper gives 'fuzzy c' and 'fuzzy logic' (one cell) as a group. Alternative 'each_keyword': every keyword its own group.",
+  "software_cap": 1,
+  "_software_cap": "Pages 16-17: 'at least two AI-related skills belonging to different concepts or methodologies, only one of which may be a software-related skill'. Set null to let two software groups qualify (a loose reading of page 27).",
+  "two_distinct_skills": true,
+  "_two_distinct_skills": "Pages 16-17 speak of 'two AI-related skills'; page 27 of 'two keywords'. true: the two groups must come from two different skills of the posting. false: one skill name holding keywords of two groups suffices.",
+  "match": "phrase",
+  "_match": "Page 26 ('searching algorithm'): a keyword counts when it appears as a whole-word phrase in the cleaned skill name. Alternative 'exact': the cleaned skill name equals the keyword.",
+  "spelling": true,
+  "_spelling": "Page 26: 'all possible abbreviations as well as spelling possibilities (e.g. British versus American English) considered'. One form for -isation/-ization, -ise/-ize, -yse/-yze, -elling/-eling, -our/-or, -tre/-ter, on keywords and skills alike.",
+  "lemma_plural": true,
+  "_lemma_plural": "Page 26 and footnote 19 ('lemmatised'): plural endings dropped on both sides (-ies to -y, -sses to -ss, final -s of words over three letters except -ss, -us, -is).",
+  "abbreviations_from_data": true,
+  "_abbreviations_from_data": "Annex page 61: 'Full Expression (ABBR)' in the data defines ABBR; stand-alone ABBR is replaced by the full expression.",
+  "drop_parentheses": true,
+  "_drop_parentheses": "Page 22: the vendor's '(Machine Learning)' is not an extra skill; Annex page 61: abbreviations in parentheses are dropped.",
+  "italic_keywords": "keep",
+  "_italic_keywords": "Note under Table C.1: italics restrict only the patent search. Alternative 'drop'.",
+  "duplicate_ids": "once",
+  "_duplicate_ids": "The paper states no rule on repeated postings. 'once': a repeated posting id counts once (the number is printed). 'stop': stop with a message.",
+  "orphan_skill_rows": "drop",
+  "_orphan_skill_rows": "Skill rows whose posting id is not in the posting files (or has no valid date) are dropped and counted.",
+  "years": [
+    2012,
+    2019
+  ],
+  "_years": "Executive summary, page 6: BGT data 'for the period 2012-19'; Figure 3.1, page 22: the companion's AI-related jobs 'updated by authors to include 2019'. Year of the posting date.",
+  "early_period": [
+    2013,
+    2015
+  ],
+  "_early_period": "Table 5.1 header '2013 - 2015'; page 16 'compares the periods 2013-15 and 2017-19'; endnote 3 'we focus on the period 2013-19'. Alternative [2012, 2015]: page 24 'namely 2012-15 and 2017-19'.",
+  "late_period": [
+    2017,
+    2019
+  ],
+  "_late_period": "Table 5.1 header '2017 - 2019'; page 24: 2016 dropped between the periods, 2020 left aside.",
+  "count_unit": "keyword",
+  "_count_unit": "Table 5.1 (page 26) labels its rows in the singular, lemmatised form of Table C.1 keywords ('Robot', 'Neural network', 'Decision tree'), each the first keyword of its cell, with 'ML' and 'AI' as the paper's own abbreviations (page 16); page 27 calls them 'the keywords data mining and MapReduce', and page 30 says a skill is 'portrayed by the keywords Markovian and random fields'. One row per keyword that the cleaned skill names hold (changed at the second check of 28 Dec; the build had 'skill'). Alternatives: 'group', one row per keyword group (cell of Table C.1, or group of the user's file); 'skill', one row per cleaned skill name of the vendor. The label shown is the most frequent raw skill name.",
+  "skill_counted": "keyword_match",
+  "_skill_counted": "Pages 24 and 26: 'individually considered AI-related skills'; executive summary page 6: AI skills identified with the keyword list. Every skill of the posting whose cleaned name holds a keyword, software included (Python and Tensorflow are in Table 5.1). Alternative 'non_software': software skills left out.",
+  "top_n": 10,
+  "_top_n": "Table 5.1: top 10. Ties ranked by cleaned name."
+}

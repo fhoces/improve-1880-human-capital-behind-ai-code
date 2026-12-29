@@ -1,0 +1,15 @@
+choice	default	alternative	place in the paper
+keyword list	Annex Table C.1 of Baruffaldi et al. (2020), read from their PDF, one group per cell	each keyword its own group	paper page 6 ("using a list of AI-related keywords of Baruffaldi et al."); companion page 27; note under Table C.1
+software list	user file extra_keywords.tsv (the UK BEIS list is not printed)	none: Table C.1 only, said in the run	companion page 26; Python and Tensorflow of Table 5.1 are not in Table C.1
+AI-related posting	two skills holding keywords of two different groups, at most one of them software	software cap off; two keywords inside one skill	companion pages 16-17 and 27
+cleaning and match	as the public build of row 1248 (abbreviations, parentheses dropped, plural and spelling, whole-word phrase)	exact match	companion pages 21-22, 26, Annex page 61
+years of the flag	2012 to 2019	none	paper page 6 ("for the period 2012-19"); page 22, Figure 3.1 source
+early period	2013-2015	2012-2015	Table 5.1 header (page 26), page 16, endnote 3; page 24 says 2012-15
+late period	2017-2019	none	Table 5.1 header; page 24 (2016 and 2020 left out)
+AI-related skill	every skill of an AI-related posting that holds a keyword, software included	software left out	pages 24 and 26 ("individually considered AI-related skills"); Table 5.1 lists Python and Tensorflow
+unit of the table	one row per keyword the skill names hold, shown by its most frequent raw skill name (changed at the second check; the build had the cleaned skill name)	keyword group; cleaned vendor skill name	Table 5.1 rows are singular Table C.1 keyword forms, each first in its cell (Robot, Neural network, Decision tree; ML and AI are the paper's abbreviations, page 16); pages 27 and 30 call them keywords
+counting	postings that mention the skill, once per posting; no weights	none	pages 24 and 26; page 23 (no weights)
+ranking	by count, ties by cleaned name; top 10	none	Table 5.1
+repeated posting ids	counted once, number printed	stop	not stated (as row 1248)
+postings without a valid date	left out, number printed	none	not stated; the period is set by the posting year (Table 5.1 header)
+skill rows of postings not in the posting files	left out, number printed	none	not stated
