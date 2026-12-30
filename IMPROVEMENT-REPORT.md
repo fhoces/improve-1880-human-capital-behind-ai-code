@@ -5,8 +5,8 @@
 | Study | The human capital behind AI: Jobs and skills demand from online job postings |
 | Authors | Lea Samek, Mariagrazia Squicciarini and Emile Cammeraat, 2021 |
 | Version used | OECD Science, Technology and Industry Policy Paper No. 120, September 2021, https://doi.org/10.1787/2e278150-en |
-| Census score before | 3 of 7: method described in detail with no materials; the job postings data are licensed and nothing is published |
-| Census score after | 4 of 7: the code now exists; it cannot run on the authors' data, which a data vendor sells; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail with no materials; the job postings data are licensed and nothing is published |
+| Census score after | 3 of 6: the code now exists; it cannot run on the authors' data, which a data vendor sells; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Opus 5.5 (search, code and tests; a second check by a new agent), under the census project's improvement protocol |
 | Cost | 6.23 dollars at API list prices: 2.19 for the searches, the code and its checks and 4.04 for the second check and this repository |
